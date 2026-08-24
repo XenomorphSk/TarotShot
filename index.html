@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarot Shot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="vinheta"></div>
+<div class="particulas" id="particulas"></div>
+
+<div class="scene">
+  <header class="topo">
+    <h1>TAROT <span>SHOT</span></h1>
+    <p class="subtitulo">sorte, sangue e arcanos entre amigos</p>
+    <button class="btn-regras" id="btn-regras" type="button">📜 Como jogar</button>
+  </header>
+
+  <div class="mesa">
+
+    <!-- LADO JOGADOR -->
+    <section class="lado lado-player" id="lado-player">
+      <div class="etiqueta">VOCÊ</div>
+      <div class="vidas" id="vidas-player"></div>
+      <div class="status-icons" id="status-player"></div>
+    </section>
+
+    <!-- CENTRO -->
+    <section class="centro">
+
+      <div class="composicao" id="composicao">
+        <span class="tag tag-dano">🩸 <b id="qtd-dano">0</b></span>
+        <span class="tag tag-protecao">🛡️ <b id="qtd-protecao">0</b></span>
+      </div>
+
+      <div class="mesa-central">
+        <div class="sigilo-anel"></div>
+        <div class="sigilo-anel sigilo-anel2"></div>
+
+        <div class="baralho-wrap">
+          <div class="baralho" id="baralho">
+            <img src="assets/Baralho.png" alt="Baralho" class="carta-costas-img">
+          </div>
+          <span class="contagem" id="contagem">0</span>
+          <img src="assets/mão.png" alt="" class="mao" id="mao">
+        </div>
+
+        <div class="revelada" id="revelada">
+          <div class="carta3d" id="carta3d">
+            <div class="face costas">
+              <img src="assets/Carta.jpeg" alt="">
+            </div>
+            <div class="face frente" id="face-frente">
+              <div class="moldura">
+                <img id="img-revelada" src="" alt="">
+              </div>
+              <div class="poder-badge" id="poder-badge">
+                <span class="poder-nome" id="poder-nome"></span>
+                <span class="poder-desc" id="poder-desc"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="turno-indicador" id="turno-indicador">preparando o ritual...</div>
+
+    </section>
+
+    <!-- LADO OPONENTE -->
+    <section class="lado lado-oponente" id="lado-oponente">
+      <div class="etiqueta">OPONENTE</div>
+      <div class="vidas" id="vidas-oponente"></div>
+      <div class="status-icons" id="status-oponente"></div>
+    </section>
+
+  </div>
+
+  <div class="log" id="log">🎮 Sete arcanos. Um baralho. Escolha sua sorte — clique em "Iniciar Jogo".</div>
+
+  <div class="controles">
+    <button id="btn-iniciar" class="btn-principal" type="button">🎯 Iniciar Jogo</button>
+    <div id="acoes" class="acoes">
+      <button id="btn-self" class="btn-acao btn-self" type="button">🙋 Usar em Mim</button>
+      <button id="btn-atacar" class="btn-acao btn-atacar" type="button">⚔️ Atacar Oponente</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL REGRAS -->
+<div class="modal-overlay" id="modal-regras">
+  <div class="modal">
+    <button class="modal-fechar" id="fechar-regras" type="button">✕</button>
+    <h2>Como jogar</h2>
+    <p class="regras-intro">A cada rodada, o baralho embaralha 6 dos 7 arcanos. Você e o oponente se revezam puxando cartas — mas escolhem o alvo <b>antes</b> de saber o que vai virar. Cada carta é ou <b class="c-dano">Dano</b> ou <b class="c-protecao">Proteção</b>, e todas têm um poder próprio.</p>
+    <ul class="regras-lista">
+      <li><b>Dano em si mesmo</b> → você se fere e passa a vez.</li>
+      <li><b>Dano no oponente</b> → ele se fere e passa a vez.</li>
+      <li><b>Proteção em si mesmo</b> → nada acontece, e você <b>joga de novo</b>.</li>
+      <li><b>Proteção no oponente</b> → nada acontece, mas a vez passa.</li>
+      <li>Quando o baralho acaba, ele recarrega sozinho — o jogo continua.</li>
+    </ul>
+    <h3>Os arcanos</h3>
+    <div class="lista-arcanos" id="lista-arcanos"></div>
+  </div>
+</div>
+
+<!-- TELA DE FIM -->
+<div class="overlay-fim" id="overlay-fim">
+  <div class="fim-conteudo">
+    <h2 id="fim-titulo"></h2>
+    <p id="fim-texto"></p>
+    <button id="btn-jogar-de-novo" class="btn-principal" type="button">🔄 Jogar Novamente</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
